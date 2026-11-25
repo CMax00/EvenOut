@@ -37,6 +37,11 @@ public class GameScreen implements Screen {
     private float drawPileWidth;
     private float drawPileY;
     private float drawPileX;
+    private float discardPileX;
+    private float discardPileY;
+    private float pileCardWidth;
+    private float pileCardHeight;
+
 
     public GameScreen(Main game) {
         this.game = game;
@@ -74,16 +79,13 @@ public class GameScreen implements Screen {
         drawPileWidth = boxHeight * 40 / 56;
         drawPileY = boxY;
         drawPileX = boxX + 2 * (-drawPileWidth - 10);
-        //This works
-        for (int i = 0; i < 4; i++) {
-            drawPileTextureCards.add(new Card(cardTextures,
-                drawPileX - i * drawPileWidth * 0.015f,
-                drawPileY + i * drawPileHeight * 0.035f,
-                (drawPileHeight - 4 * drawPileHeight * 0.035f) * 40 / 56,
-                drawPileHeight - 4 * drawPileHeight * 0.035f,
-                box, false));
-        }
 
+        discardPileX = drawPileX + drawPileWidth + 10;
+        discardPileY = drawPileY;
+
+        pileCardWidth = (drawPileHeight - 4 * drawPileHeight * 0.035f) * 40 / 56;
+        pileCardHeight = drawPileHeight - 4 * drawPileHeight * 0.035f;
+        createDrawPileTexture();
         drawCards();
         createDiscardPile();
 
@@ -135,15 +137,26 @@ public class GameScreen implements Screen {
         }
     }
 
-    public void createDiscardPile() {
-        // discard Pile is same as drawPile but shifted
-        drawPileX += drawPileWidth + 10;
+    private void createDrawPileTexture() {
+        // Somehow the calculations work
         for (int i = 0; i < 4; i++) {
-            discardPileTextureCards.add(new Card(cardTextures,
+            drawPileTextureCards.add(new Card(cardTextures,
                 drawPileX - i * drawPileWidth * 0.015f,
                 drawPileY + i * drawPileHeight * 0.035f,
-                (drawPileHeight - 4 * drawPileHeight * 0.035f) * 40 / 56,
-                drawPileHeight - 4 * drawPileHeight * 0.035f,
+                pileCardWidth,
+                pileCardHeight,
+                box, false));
+        }
+    }
+
+    public void createDiscardPile() {
+        // discard Pile is same as drawPile but shifted
+        for (int i = 0; i < 4; i++) {
+            discardPileTextureCards.add(new Card(cardTextures,
+                discardPileX - i * drawPileWidth * 0.015f,
+                discardPileY + i * drawPileHeight * 0.035f,
+                pileCardWidth,
+                pileCardHeight,
                 box, false));
         }
         for (Card card : discardPileTextureCards) {
