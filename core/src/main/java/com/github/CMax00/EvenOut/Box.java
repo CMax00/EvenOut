@@ -14,9 +14,18 @@ public class Box extends Actor {
     private final float paddingX;
     private final float paddingSideX;
     private final float paddingY;
+    private final float discardPileX;
+    private final float discardPileY;
+    private final float pileCardWidth;
+    private final float pileCardHeight;
 
-    public Box(Texture texture, float x, float y, float width, float height, float paddingX, float paddingY, float paddingSideX) {
+
+    public Box(Texture texture, float x, float y, float width, float height, float paddingX, float paddingY, float paddingSideX, float discardPileX, float discardPileY, float pileCardWidth, float pileCardHeight) {
         this.texture = texture;
+        this.discardPileX = discardPileX;
+        this.discardPileY = discardPileY;
+        this.pileCardWidth = pileCardWidth;
+        this.pileCardHeight = pileCardHeight;
         setPosition(x, y);
         setSize(width, height);
         this.paddingX = paddingX;
@@ -36,7 +45,6 @@ public class Box extends Actor {
         ));
 
         cardsInBox.add(card);
-        checkAllEven();
     }
 
     public void removeCard(Card card) {
@@ -74,6 +82,17 @@ public class Box extends Actor {
             if (item % 2 != 0) {
                 return;
             }
+        }
+        discardCards();
+    }
+
+    public void discardCards() {
+        for (Card card : cardsInBox) {
+            card.addAction(Actions.parallel(
+                Actions.moveTo(discardPileX, discardPileY, 0.25f),
+                Actions.sizeTo(pileCardWidth, pileCardHeight, 0.25f)
+            ));
+            card.deactivate();
         }
     }
 
