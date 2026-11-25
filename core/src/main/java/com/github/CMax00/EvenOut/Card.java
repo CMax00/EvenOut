@@ -14,9 +14,10 @@ public class Card extends Actor {
     private final ArrayList<Texture> textures;
     private final Box box;
     private boolean inBox = false;
+    private DragListener dragListener;
     private boolean active;
-    private boolean[] items;
 
+    private boolean[] items;
     public Card(ArrayList<Texture> textures, float x, float y, float width, float height, Box box, boolean active) {
         this.textures = textures;
         setPosition(x, y);
@@ -27,7 +28,7 @@ public class Card extends Actor {
             return;
         }
         this.addListener(
-            new DragListener() {
+            dragListener = new DragListener() {
                 @Override
                 public void dragStart(InputEvent event, float x, float y, int pointer) {
                     super.dragStart(event, x, y, pointer);
@@ -100,5 +101,10 @@ public class Card extends Actor {
 
     public boolean[] getItems() {
         return items;
+    }
+
+    public void deactivate() {
+        this.active = false;
+        this.removeListener(dragListener);
     }
 }
