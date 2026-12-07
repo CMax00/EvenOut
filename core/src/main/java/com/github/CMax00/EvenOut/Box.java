@@ -14,26 +14,17 @@ public class Box extends Actor {
     private float paddingX;
     private float paddingSideX;
     private float paddingY;
-    private float discardPileX;
-    private float discardPileY;
-    private float pileCardWidth;
-    private float pileCardHeight;
     private float baseCardWidth;
     private float baseCardHeight;
     private float boxCardWidth;
     private float boxCardHeight;
 
-    public Box(Texture texture,float baseCardWidth, float baseCardHeight, float discardPileX, float discardPileY, float pileCardWidth, float pileCardHeight) {
+    public Box(Texture texture,float baseCardWidth, float baseCardHeight) {
         this.baseCardWidth = baseCardWidth;
         this.baseCardHeight = baseCardHeight;
         calculateSize();
 
         this.texture = texture;
-        this.discardPileX = discardPileX;
-        this.discardPileY = discardPileY;
-        this.pileCardWidth = pileCardWidth;
-        this.pileCardHeight = pileCardHeight;
-
     }
 
     private void calculateSize() {
@@ -95,18 +86,17 @@ public class Box extends Actor {
                 return;
             }
         }
-        discardCards();
     }
 
-    public void discardCards() {
-        for (Card card : cardsInBox) {
-            card.addAction(Actions.parallel(
-                // position just uses the calculation from createDiscardPile
-                Actions.moveTo(discardPileX - 4 * pileCardWidth * 0.015f, discardPileY + 4 * pileCardHeight * 0.035f, 0.25f),
-                Actions.sizeTo(pileCardWidth, pileCardHeight, 0.25f)
-            ));
-            card.deactivate();
-        }
-    }
+//    public void discardCards() {
+//        for (Card card : cardsInBox) {
+//            card.addAction(Actions.parallel(
+//                // position just uses the calculation from createDiscardPile
+//                Actions.moveTo(discardPileX - 4 * pileCardWidth * 0.015f, discardPileY + 4 * pileCardHeight * 0.035f, 0.25f),
+//                Actions.sizeTo(pileCardWidth, pileCardHeight, 0.25f)
+//            ));
+//            card.deactivate();
+//        }
+//    }
 
 }

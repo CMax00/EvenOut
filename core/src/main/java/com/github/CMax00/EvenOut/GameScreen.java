@@ -60,16 +60,14 @@ public class GameScreen implements Screen {
         cardWidth = cardTexture.getWidth() * 4f;
         cardHeight = cardTexture.getHeight() * 4f;
 
-        // Calculates the size for the box, draw and discard pile
-
         // creates box
-        box = new Box(boxTexture, cardWidth, cardHeight, discardPileX, discardPileY, pileCardWidth, pileCardHeight);
+        box = new Box(boxTexture, cardWidth, cardHeight);
         float boxX = stage.getWidth() - box.getWidth() - 8;
         float boxY = stage.getHeight() - box.getHeight() - 8;
         box.setPosition(boxX,boxY);
 
         drawPileHeight = box.getHeight();
-        drawPileWidth = box.getWidth() * 40 / 56;
+        drawPileWidth = box.getWidth() * 40f / 56f;
         drawPileY = boxY;
         drawPileX = boxX + 2 * (-drawPileWidth - 10);
 
@@ -78,6 +76,8 @@ public class GameScreen implements Screen {
 
         pileCardWidth = (drawPileHeight - 4 * drawPileHeight * 0.035f) * 40 / 56;
         pileCardHeight = drawPileHeight - 4 * drawPileHeight * 0.035f;
+
+
 
 
         createDrawPileTexture();
