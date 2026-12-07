@@ -89,7 +89,8 @@ public class Box extends Actor {
     public void discardCards() {
         for (Card card : cardsInBox) {
             card.addAction(Actions.parallel(
-                Actions.moveTo(discardPileX, discardPileY, 0.25f),
+                // position just uses the calculation from createDiscardPile
+                Actions.moveTo(discardPileX - 4 * pileCardWidth * 0.015f, discardPileY + 4 * pileCardHeight * 0.035f, 0.25f),
                 Actions.sizeTo(pileCardWidth, pileCardHeight, 0.25f)
             ));
             card.deactivate();
