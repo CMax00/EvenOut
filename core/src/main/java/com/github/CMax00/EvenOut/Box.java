@@ -10,27 +10,39 @@ import java.util.Arrays;
 
 public class Box extends Actor {
     private final Texture texture;
-    private final ArrayList<Card> cardsInBox = new ArrayList<Card>();
-    private final float paddingX;
-    private final float paddingSideX;
-    private final float paddingY;
-    private final float discardPileX;
-    private final float discardPileY;
-    private final float pileCardWidth;
-    private final float pileCardHeight;
+    private ArrayList<Card> cardsInBox = new ArrayList<Card>();
+    private float paddingX;
+    private float paddingSideX;
+    private float paddingY;
+    private float discardPileX;
+    private float discardPileY;
+    private float pileCardWidth;
+    private float pileCardHeight;
+    private float baseCardWidth;
+    private float baseCardHeight;
+    private float boxCardWidth;
+    private float boxCardHeight;
 
+    public Box(Texture texture,float baseCardWidth, float baseCardHeight, float discardPileX, float discardPileY, float pileCardWidth, float pileCardHeight) {
+        this.baseCardWidth = baseCardWidth;
+        this.baseCardHeight = baseCardHeight;
+        calculateSize();
 
-    public Box(Texture texture, float x, float y, float width, float height, float paddingX, float paddingY, float paddingSideX, float discardPileX, float discardPileY, float pileCardWidth, float pileCardHeight) {
         this.texture = texture;
         this.discardPileX = discardPileX;
         this.discardPileY = discardPileY;
         this.pileCardWidth = pileCardWidth;
         this.pileCardHeight = pileCardHeight;
-        setPosition(x, y);
-        setSize(width, height);
-        this.paddingX = paddingX;
-        this.paddingY = paddingY;
-        this.paddingSideX = paddingSideX;
+
+    }
+
+    private void calculateSize() {
+        boxCardWidth = (2f / 3f) * baseCardWidth;
+        boxCardHeight = (2f / 3f) * baseCardHeight;
+        paddingX = boxCardWidth * 0.05f;
+        paddingY = boxCardHeight * 0.13f;
+        paddingSideX = 13;
+        setSize( (7 * boxCardWidth) + (8 * paddingX) + 2 * paddingSideX, boxCardHeight + (2 * paddingY));
     }
 
     public void addCard(Card card) {
